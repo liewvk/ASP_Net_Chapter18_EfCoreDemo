@@ -1,0 +1,27 @@
+﻿@model IEnumerable<EfCoreDemo.Models.Product>
+@{
+    ViewData["Title"] = "Products";
+}
+<h1>Product Catalogue</h1>
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Price ($)</th>
+                <th>Stock</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Name</td>
+                    <td>@item.Price.ToString("F2")</td>
+                    <td>@item.Stock</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
